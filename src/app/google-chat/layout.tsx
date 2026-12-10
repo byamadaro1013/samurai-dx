@@ -1,37 +1,19 @@
 import { Analytics } from "@vercel/analytics/next";
-import {
-  Inter,
-  Montserrat,
-  Noto_Sans_JP,
-  Zen_Kaku_Gothic_New,
-} from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layout/google-chat/Header";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat",
-});
+// next/font/google は Google Fonts の配信形式の変更でビルドが失敗するため、
+// Google Fonts を直接読み込み、Tailwind が参照する CSS 変数をここで定義する。
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap";
 
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-noto-sans-jp",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-inter",
-});
-
-const zenKakuGothicNew = Zen_Kaku_Gothic_New({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-zen-kaku",
-});
+const fontVariables = {
+  "--font-montserrat": "'Montserrat'",
+  "--font-noto-sans-jp": "'Noto Sans JP'",
+  "--font-inter": "'Inter'",
+  "--font-zen-kaku": "'Zen Kaku Gothic New'",
+} as React.CSSProperties;
 
 export const metadata: Metadata = {
   title:
@@ -47,9 +29,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        className={`${montserrat.variable} ${notoSansJP.variable} ${zenKakuGothicNew.variable} ${inter.variable} font-montserrat`}
-      >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      </head>
+      <body className="font-montserrat" style={fontVariables}>
         <Header />
         {children}
         <Analytics />
