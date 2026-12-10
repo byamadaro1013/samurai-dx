@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { Noto_Sans_JP } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

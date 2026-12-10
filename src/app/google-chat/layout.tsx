@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import {
   Inter,
   Montserrat,
@@ -51,6 +52,7 @@ export default function RootLayout({
       >
         <Header />
         {children}
+        <Analytics />
       </body>
     </html>
   );

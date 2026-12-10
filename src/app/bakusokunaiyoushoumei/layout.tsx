@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { IconDefs } from "@/components/bakusoku/IconDefs";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <IconDefs />
         <MetaPixel />
         <PurchaseProvider>{children}</PurchaseProvider>
+        <Analytics />
       </body>
     </html>
   );
